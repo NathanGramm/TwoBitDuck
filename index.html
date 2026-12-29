@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two-Bit Duck</title>
+<meta name="claude:search" content="Home page of Two-Bit Duck, a one-person indie game studio. It shows the games in progress, how the maker got here, desk photos, early prototypes and contact details. Dark purple pixel-art pond scene with a floating duck that hops when clicked. Also a personal site, portfolio or studio landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Retro games made by Nathan, one person with a day job at a lumberyard.">
+<meta property="og:title" content="Two-Bit Duck">
+<meta property="og:description" content="Retro games made by Nathan, one person with a day job at a lumberyard.">
+<meta property="og:image" content="https://twobitduck.com/images/share.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff0d6' d='M9 2h4v1h1v4h-1v1h-1v1h1v4h-2v1H3v-1H2v-1H1V9h1v1h5V9h1V8h1V7H8V3h1z'/%3E%3Cpath fill='%23f26aa0' d='M0 8h1v4H0zM3 14h9v1H3z'/%3E%3Cpath fill='%23ffb56b' d='M13 5h3v1h-1v1h-2z'/%3E%3Cpath fill='%232b1b4d' d='M11 4h1v1h-1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600&family=Jersey+10&display=swap">
+<style>
+:root{--night:#2b1b4d;--cream:#fff0d6;--pink:#f26aa0;--orange:#ffb56b;--w1:#3d2869;--w2:#533078;--deep:#1b1033}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:dark;background:var(--deep);color:var(--cream);font:17px/1.6 Bitter,Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,.steps b{font-family:"Jersey 10",ui-monospace,monospace;font-weight:400;line-height:1}
+h2{font-size:clamp(40px,6vw,52px);margin:0 0 20px}
+h3{font-size:36px;margin:0 0 8px}
+p{margin:0 0 14px;max-width:60ch}
+a{color:var(--orange)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.band{position:relative;padding:clamp(48px,7vw,88px) max(5vw,20px)}
+.in{max-width:1080px;margin:auto}
+.wave{position:absolute;left:0;right:0;bottom:100%;height:32px;background:repeat-x 0 0/192px 64px;image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{margin:0;max-width:none;padding:10px 20px;background:var(--orange);color:#2b1b4d;font-size:15px;text-align:center}
+.live .draft,.live .empty,.live .hide{display:none}
+header{position:relative;background:var(--night);overflow:hidden;padding:20px max(5vw,20px) 0;min-height:min(660px,92vh);display:flex;flex-direction:column}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:26px}
+nav a{color:var(--cream);text-decoration:none;padding:10px 0}
+nav a:hover{color:var(--orange)}
+.hero{flex:1;width:100%;max-width:1080px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:end}
+.hero div{align-self:center;padding:32px 0 88px}
+h1{font-size:clamp(68px,11vw,124px);line-height:.8;margin:0 0 28px}
+.hero p{font-size:20px;max-width:32ch}
+.duck{all:unset;cursor:pointer;justify-self:center;width:min(100%,400px);margin-bottom:22px;animation:bob 3s steps(4) infinite alternate}
+.duck:focus-visible{outline:3px solid var(--orange)}
+.duck svg{display:block;width:100%}
+.duck.hop svg{animation:hop .6s steps(8)}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;right:7%;top:36px;width:84px}
+header>:not(.sky,.moon){position:relative}
+.sea{position:absolute!important;left:0;right:0;bottom:0;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23f26aa0' d='M0 2h2v1h2v1h6V3h2V2h2V1h2V0h6v1h2v7H0z'/%3E%3Cpath fill='%233d2869' d='M0 3h2v1h2v1h6V4h2V3h2V2h2V1h6v1h2v6H0z'/%3E%3C/svg%3E") repeat-x 0 0/192px 64px;animation:drift 6s steps(24) infinite}
+@keyframes drift{to{background-position-x:-192px}}
+@keyframes bob{to{transform:translateY(10px)}}
+@keyframes hop{45%{transform:translateY(-70px)}}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:0}.hero div{padding:32px 0 8px}.duck{width:min(72vw,280px)}.moon{width:60px;top:96px}}
+</style>
+<p class="draft">Draft view. Dashed boxes show where your photos and ideas go. Visitors to twobitduck.com never see the empty ones.</p>
+<header>
+  <svg class="sky" aria-hidden="true" shape-rendering="crispEdges"><g fill="#fff0d6"><rect x="8%" y="22%" width="6" height="6"/><rect x="31%" y="14%" width="6" height="6"/><rect x="57%" y="20%" width="6" height="6"/><rect x="73%" y="9%" width="6" height="6"/><rect x="95%" y="44%" width="6" height="6"/><rect x="48%" y="62%" width="6" height="6"/></g><g fill="#f26aa0"><rect x="22%" y="17%" width="6" height="6"/><rect x="66%" y="36%" width="6" height="6"/><rect x="42%" y="8%" width="6" height="6"/><rect x="3%" y="71%" width="6" height="6"/></g><g fill="#6a4c9c"><rect x="13%" y="12%" width="6" height="6"/><rect x="26%" y="80%" width="6" height="6"/><rect x="52%" y="38%" width="6" height="6"/><rect x="82%" y="30%" width="6" height="6"/><rect x="90%" y="66%" width="6" height="6"/><rect x="37%" y="26%" width="6" height="6"/></g></svg>
+  <svg class="moon" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ffb56b" d="M4 0h4v1H4zM2 1h5v1H2zM1 2h5v1H1zM1 3h4v1H1zM0 4h4v3H0zM0 7h5v1H0zM1 8h5v1H1zM1 9h10v1H1zM2 10h8v1H2zM4 11h4v1H4z"/></svg>
+  <nav aria-label="Main"><a href="#games">Games</a><a href="#about">About</a><a href="#ugly">Ugly ducklings</a><a href="#hello">Say hello</a></nav>
+  <div class="hero">
+    <div>
+      <h1>Two-Bit Duck</h1>
+      <p>Retro games made by Nathan, one person with a day job at a lumberyard.</p>
+    </div>
+    <button class="duck" id="duck" aria-label="Make the duck hop"><svg viewBox="0 2 16 13" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff0d6" d="M12 5L12 4L11 4L11 5ZM13 7L13 8L12 8L12 9L13 9L13 12L12 12L12 13L11 13L11 14L3 14L3 13L2 13L2 12L1 12L1 9L2 9L2 10L7 10L7 9L8 9L8 8L9 8L9 7L8 7L8 3L9 3L9 2L13 2L13 3L14 3L14 5L13 5ZM4 12L5 12L5 13L7 13L7 12L8 12L8 11L4 11Z"/><path fill="#f26aa0" d="M7 12L7 13L5 13L5 12L4 12L4 11L8 11L8 12ZM13 13L13 14L12 14L12 15L3 15L3 14L11 14L11 13L12 13L12 12L13 12L13 10L14 10L14 13ZM0 8L1 8L1 12L0 12ZM1 12L2 12L2 13L1 13ZM2 13L3 13L3 14L2 14Z"/><path fill="#ffb56b" d="M15 5L16 5L16 6L15 6L15 7L13 7L13 5Z"/></svg></button>
+  </div>
+  <div class="sea" aria-hidden="true"></div>
+</header>
+
+<style>
+#games{background:var(--w1);padding-top:48px}
+.games{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.games article{padding:28px;background:var(--night)}
+.games svg{width:66px;display:block;margin-bottom:20px}
+.now{color:var(--orange);font-weight:600;margin:0}
+figure{margin:0}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+figure img[src*=aetherworks\.]{aspect-ratio:16/9}
+figcaption{padding-top:10px;font-size:15px}
+.empty{border:3px dashed var(--pink);padding:28px 20px;display:grid;align-content:center;min-height:170px;font-size:15px}
+.empty img{display:none}
+.games figure{margin-bottom:20px}
+@media(max-width:640px){.games{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="band" id="games"><div class="in">
+  <h2>What I'm making</h2>
+  <div class="games">
+    <article>
+      <figure><img src="images/aetherworks.jpg" alt="Aetherworks in progress"></figure>
+      <svg viewBox="0 0 11 11" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ffb56b" fill-rule="evenodd" d="M2 2h7v7H2zM4 4v3h3V4zM4 0h3v2H4zM4 9h3v2H4zM0 4h2v3H0zM9 4h2v3H9z"/></svg>
+      <h3>Aetherworks</h3>
+      <p>An incremental game with steampunk-inspired art and machines that automate more and more of the work.</p>
+      <p class="now">In the works. It will be my first release.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#f26aa0" d="M4 0h4v1H4zM2 1h5v1H2zM1 2h5v1H1zM1 3h4v1H1zM0 4h4v3H0zM0 7h5v1H0zM1 8h5v1H1zM1 9h10v1H1zM2 10h8v1H2zM4 11h4v1H4z"/></svg>
+      <h3>The dream game</h3>
+      <p>The big one. I work on it in between everything else, and probably will for a long while.</p>
+      <p class="now">No name to share yet.</p>
+    </article>
+  </div>
+</div></section>
+
+<style>
+#about{background:var(--w2)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:24px 64px}
+.about p{font-size:19px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 22px 40px}
+.steps li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;background:var(--pink)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6px;top:28px;bottom:2px;width:6px;background:var(--w1)}
+.steps li:last-child::before{background:var(--orange)}
+.steps b{display:block;font-size:28px}
+@media(max-width:640px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="in about">
+  <div>
+    <h2>Hi, I'm Nathan</h2>
+    <p>I've been playing games for as long as I can remember, starting with the N64 and my Game Boy. My favorite is still Pokémon Emerald, and my favorite Pokémon is Lunatone.</p>
+    <p>I make games because I want to create something other people enjoy. I want to tell stories worth telling, and I want you to have fun.</p>
+    <p>There's no team here. If you write to Two-Bit Duck, you're writing to me.</p>
+  </div>
+  <ol class="steps" aria-label="How I got here">
+    <li><b>Chemistry and computer science</b>Where I started.</li>
+    <li><b>Carbon dating</b>My first job out of that.</li>
+    <li><b>Microplastics</b>Measuring them, then treating them.</li>
+    <li><b>A lumberyard</b>The day job now.</li>
+    <li><b>Two-Bit Duck</b>Everything after hours.</li>
+  </ol>
+</div></section>
+
+<style>
+#desk{background:var(--w1)}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:640px){.pics{grid-template-columns:1fr}}
+</style>
+<!-- Photos: save a picture in the images folder with the name shown below and it appears by itself. Change the captions here. -->
+<section class="band" id="desk"><div class="in">
+  <h2>From my desk</h2>
+  <div class="pics">
+    <figure><img src="images/desk.jpg" alt="My desk"><figcaption>Where it all happens</figcaption></figure>
+    <figure><img src="images/notebook.jpg" alt="A page of handwritten notes"><figcaption>A page of notes</figcaption></figure>
+    <figure><img src="images/sketch.jpg" alt="A rough sketch"><figcaption>A rough sketch</figcaption></figure>
+  </div>
+</div></section>
+
+<style>#ugly{background:var(--night)}</style>
+<section class="band" id="ugly"><div class="in">
+  <h2>Ugly ducklings</h2>
+  <p>Early versions, bad ideas and things that broke. They stay here on purpose.</p>
+  <div class="pics">
+    <figure><img src="images/aetherworks-early.jpg" alt="An early version of Aetherworks"><figcaption>Aetherworks, early on</figcaption></figure>
+    <figure><img src="images/dream-game-early.jpg" alt="An early version of the dream game"><figcaption>The dream game, early on</figcaption></figure>
+    <figure><img src="images/broken.jpg" alt="A prototype going wrong"><figcaption>Something going wrong</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+#ideas{background:var(--w1)}
+#ideas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+#ideas li{background:var(--cream);color:#2b1b4d;padding:22px}
+#ideas li.empty{background:none;color:inherit}
+</style>
+<section class="band" id="ideas"><div class="in">
+  <h2>The idea drawer</h2>
+  <p>Games I might make one day. Most of them won't happen.</p>
+  <!-- Add one line per idea: <li>Your idea here.</li> and delete the "empty" line. -->
+  <ul>
+    <li class="empty">Your rough ideas go here, a sentence or two each.</li>
+  </ul>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--deep)}
+footer .big{font:400 clamp(30px,6.4vw,64px)/1.1 "Jersey 10",ui-monospace,monospace;margin-bottom:20px;max-width:none}
+</style>
+<footer class="band" id="hello"><div class="in">
+  <h2>Say hello</h2>
+  <p class="big"><a href="mailto:hello@twobitduck.com">hello@twobitduck.com</a></p>
+  <p>I'm also on <a href="https://www.youtube.com/@twobitduck">YouTube</a>.</p>
+</div></footer>
+
+<script>
+{
+  // Only the real site hides empty slots; every other address is a draft view.
+  const root = document.documentElement;
+  root.classList.toggle('live', /(^|\.)twobitduck\.com$/.test(location.hostname));
+  const tidy = () => {
+    for (const s of document.querySelectorAll('#desk,#ugly,#ideas')) {
+      const hide = !s.querySelector('figure:not(.empty),li:not(.empty)');
+      s.classList.toggle('hide', hide);
+      document.querySelector(`nav a[href="#${s.id}"]`)?.classList.toggle('hide', hide);
+    }
+  };
+  for (const img of document.querySelectorAll('figure img')) {
+    const miss = () => {
+      const f = img.parentElement;
+      if (f.classList.contains('empty')) return;
+      f.classList.add('empty');
+      f.append('Save a photo as ' + img.getAttribute('src'));
+      tidy();
+    };
+    img.addEventListener('error', miss);
+    if (img.complete && !img.naturalWidth) miss();
+  }
+  tidy();
+  const duck = document.getElementById('duck');
+  duck.addEventListener('click', () => duck.classList.add('hop'));
+  duck.addEventListener('animationend', () => duck.classList.remove('hop'));
+}
+</script>
+</body>
+</html>
