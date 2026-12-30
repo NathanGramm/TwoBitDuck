@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Two-Bit Duck</title>
-<meta name="claude:search" content="Home page of Two-Bit Duck, a one-person indie game studio. It shows the games in progress, how the maker got here, desk photos, early prototypes and contact details. Dark purple pixel-art pond scene with a floating duck that hops when clicked. Also a personal site, portfolio or studio landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Retro games made by Nathan, one person with a day job at a lumberyard.">
+<meta name="description" content="Retro games made by Nathan, one person working after hours.">
 <meta property="og:title" content="Two-Bit Duck">
-<meta property="og:description" content="Retro games made by Nathan, one person with a day job at a lumberyard.">
+<meta property="og:description" content="Retro games made by Nathan, one person working after hours.">
 <meta property="og:image" content="https://twobitduck.com/images/share.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff0d6' d='M9 2h4v1h1v4h-1v1h-1v1h1v4h-2v1H3v-1H2v-1H1V9h1v1h5V9h1V8h1V7H8V3h1z'/%3E%3Cpath fill='%23f26aa0' d='M0 8h1v4H0zM3 14h9v1H3z'/%3E%3Cpath fill='%23ffb56b' d='M13 5h3v1h-1v1h-2z'/%3E%3Cpath fill='%232b1b4d' d='M11 4h1v1h-1z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232b1b4d' d='M6 15L14 15L14 16L3 16L3 15ZM12 7L13 7L13 9L12 9ZM13 7L13 6L15 6L15 7ZM14 4L15 4L15 5L14 5ZM14 4L13 4L13 3L14 3ZM15 5L16 5L16 6L15 6ZM4 9L6 9L6 10L4 10ZM4 10L4 11L3 11L3 10ZM3 10L2 10L2 9L3 9ZM8 0L9 0L9 1L8 1ZM9 1L12 1L12 2L9 2ZM14 10L15 10L15 11L14 11ZM14 10L13 10L13 9L14 9ZM15 11L16 11L16 13L15 13ZM14 13L15 13L15 15L14 15ZM10 3L11 3L11 4L10 4ZM1 11L1 13L0 13L0 9L1 9ZM2 14L3 14L3 15L2 15ZM2 14L1 14L1 13L2 13ZM8 4L8 7L7 7L7 3L8 3ZM6 8L8 8L8 7L9 7L9 9L6 9ZM8 2L9 2L9 3L8 3ZM12 2L13 2L13 3L12 3ZM1 8L2 8L2 9L1 9Z'/%3E%3Cpath fill='%23fff0d6' d='M7 12L7 13L10 13L10 12L11 12L11 10L10 10L10 9L9 9L9 7L8 7L8 3L9 3L9 2L12 2L12 3L13 3L13 4L12 4L12 6L13 6L13 7L12 7L12 9L13 9L13 10L14 10L14 13L13 13L13 14L4 14L4 13L3 13L3 12L2 12L2 11L1 11L1 9L2 9L2 10L3 10L3 11L4 11L4 10L6 10L6 9L9 9L9 10L10 10L10 12ZM11 3L10 3L10 4L11 4Z'/%3E%3Cpath fill='%23f26aa0' d='M3 13L4 13L4 14L13 14L13 13L14 13L14 15L3 15L3 14L2 14L2 13L1 13L1 11L2 11L2 12L3 12ZM8 12L10 12L10 13L7 13L7 12ZM15 12L15 13L14 13L14 11L15 11ZM11 11L11 12L10 12L10 10L11 10ZM9 9L10 9L10 10L9 10Z'/%3E%3Cpath fill='%23ffb56b' d='M12 4L14 4L14 5L15 5L15 6L12 6Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600&family=Jersey+10&display=swap">
 <style>
 :root{--night:#2b1b4d;--cream:#fff0d6;--pink:#f26aa0;--orange:#ffb56b;--w1:#3d2869;--w2:#533078;--deep:#1b1033}
@@ -32,7 +31,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 
 <style>
 .draft{margin:0;max-width:none;padding:10px 20px;background:var(--orange);color:#2b1b4d;font-size:15px;text-align:center}
-.live .draft,.live .empty,.live .hide{display:none}
+.live .draft,.live .empty,.live .hide,.live .unset{display:none}
+.unset{outline:3px dashed var(--pink);outline-offset:4px}
+.unset::after{content:" (add your invite link)"}
 header{position:relative;background:var(--night);overflow:hidden;padding:20px max(5vw,20px) 0;min-height:min(660px,92vh);display:flex;flex-direction:column}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:26px}
 nav a{color:var(--cream);text-decoration:none;padding:10px 0}
@@ -45,6 +46,8 @@ h1{font-size:clamp(68px,11vw,124px);line-height:.8;margin:0 0 28px}
 .duck:focus-visible{outline:3px solid var(--orange)}
 .duck svg{display:block;width:100%}
 .duck.hop svg{animation:hop .6s steps(8)}
+.join{display:inline-block;margin-top:10px;padding:14px 24px;background:var(--orange);color:#2b1b4d;font:400 28px/1 "Jersey 10",ui-monospace,monospace;text-decoration:none}
+.join:hover{background:var(--cream)}
 .sky{position:absolute;inset:0;width:100%;height:100%}
 .moon{position:absolute;right:7%;top:36px;width:84px}
 header>:not(.sky,.moon){position:relative}
@@ -52,7 +55,7 @@ header>:not(.sky,.moon){position:relative}
 @keyframes drift{to{background-position-x:-192px}}
 @keyframes bob{to{transform:translateY(10px)}}
 @keyframes hop{45%{transform:translateY(-70px)}}
-@media(max-width:640px){.hero{grid-template-columns:1fr;gap:0}.hero div{padding:32px 0 8px}.duck{width:min(72vw,280px)}.moon{width:60px;top:96px}}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:0}.hero div{padding:32px 0 8px}.duck{width:min(72vw,280px)}.moon{width:52px;top:auto;right:auto;left:8%;bottom:190px}.sky{top:auto;bottom:0;height:42%}}
 </style>
 <p class="draft">Draft view. Dashed boxes show where your photos and ideas go. Visitors to twobitduck.com never see the empty ones.</p>
 <header>
@@ -62,9 +65,10 @@ header>:not(.sky,.moon){position:relative}
   <div class="hero">
     <div>
       <h1>Two-Bit Duck</h1>
-      <p>Retro games made by Nathan, one person with a day job at a lumberyard.</p>
+      <p>Retro games made by Nathan, one person working after hours.</p>
+      <a class="join discord">Join the Discord</a>
     </div>
-    <button class="duck" id="duck" aria-label="Make the duck hop"><svg viewBox="0 2 16 13" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff0d6" d="M12 5L12 4L11 4L11 5ZM13 7L13 8L12 8L12 9L13 9L13 12L12 12L12 13L11 13L11 14L3 14L3 13L2 13L2 12L1 12L1 9L2 9L2 10L7 10L7 9L8 9L8 8L9 8L9 7L8 7L8 3L9 3L9 2L13 2L13 3L14 3L14 5L13 5ZM4 12L5 12L5 13L7 13L7 12L8 12L8 11L4 11Z"/><path fill="#f26aa0" d="M7 12L7 13L5 13L5 12L4 12L4 11L8 11L8 12ZM13 13L13 14L12 14L12 15L3 15L3 14L11 14L11 13L12 13L12 12L13 12L13 10L14 10L14 13ZM0 8L1 8L1 12L0 12ZM1 12L2 12L2 13L1 13ZM2 13L3 13L3 14L2 14Z"/><path fill="#ffb56b" d="M15 5L16 5L16 6L15 6L15 7L13 7L13 5Z"/></svg></button>
+    <button class="duck" id="duck" aria-label="Make the duck hop"><svg viewBox="0 1 16 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff0d6" d="M7 12L7 13L10 13L10 12L11 12L11 10L10 10L10 9L9 9L9 7L8 7L8 3L9 3L9 2L12 2L12 3L13 3L13 4L12 4L12 6L13 6L13 7L12 7L12 9L13 9L13 10L14 10L14 13L13 13L13 14L4 14L4 13L3 13L3 12L2 12L2 11L1 11L1 9L2 9L2 10L3 10L3 11L4 11L4 10L6 10L6 9L9 9L9 10L10 10L10 12ZM9 2L8 2L8 1L9 1ZM11 3L10 3L10 4L11 4Z"/><path fill="#f26aa0" d="M3 13L4 13L4 14L13 14L13 13L14 13L14 15L3 15L3 14L2 14L2 13L1 13L1 11L2 11L2 12L3 12ZM8 12L10 12L10 13L7 13L7 12ZM15 12L15 13L14 13L14 11L15 11ZM11 11L11 12L10 12L10 10L11 10ZM9 9L10 9L10 10L9 10Z"/><path fill="#2b1b4d" d="M10 3L11 3L11 4L10 4Z"/><path fill="#ffb56b" d="M12 4L14 4L14 5L15 5L15 6L12 6Z"/></svg></button>
   </div>
   <div class="sea" aria-hidden="true"></div>
 </header>
@@ -121,14 +125,13 @@ figcaption{padding-top:10px;font-size:15px}
     <h2>Hi, I'm Nathan</h2>
     <p>I've been playing games for as long as I can remember, starting with the N64 and my Game Boy. My favorite is still Pokémon Emerald, and my favorite Pokémon is Lunatone.</p>
     <p>I make games because I want to create something other people enjoy. I want to tell stories worth telling, and I want you to have fun.</p>
+    <p>Away from the screen, I'm into JDM cars.</p>
     <p>There's no team here. If you write to Two-Bit Duck, you're writing to me.</p>
   </div>
   <ol class="steps" aria-label="How I got here">
     <li><b>Chemistry and computer science</b>Where I started.</li>
-    <li><b>Carbon dating</b>My first job out of that.</li>
-    <li><b>Microplastics</b>Measuring them, then treating them.</li>
-    <li><b>A lumberyard</b>The day job now.</li>
-    <li><b>Two-Bit Duck</b>Everything after hours.</li>
+    <li><b>Network engineering</b>The career I'm building now.</li>
+    <li><b>Game development</b>Two-Bit Duck, after hours.</li>
   </ol>
 </div></section>
 
@@ -169,7 +172,9 @@ figcaption{padding-top:10px;font-size:15px}
   <p>Games I might make one day. Most of them won't happen.</p>
   <!-- Add one line per idea: <li>Your idea here.</li> and delete the "empty" line. -->
   <ul>
-    <li class="empty">Your rough ideas go here, a sentence or two each.</li>
+    <li>Create an isometric farming/colony sim game stuck in the 1990s</li>
+    <li>A pocket monster catching/collecting game (and maybe card game)</li>
+    <li>A task manager game for real life that has recipes and todos in the game and rewards you for completing them</li>
   </ul>
 </div></section>
 </main>
@@ -181,11 +186,19 @@ footer .big{font:400 clamp(30px,6.4vw,64px)/1.1 "Jersey 10",ui-monospace,monospa
 <footer class="band" id="hello"><div class="in">
   <h2>Say hello</h2>
   <p class="big"><a href="mailto:hello@twobitduck.com">hello@twobitduck.com</a></p>
+  <p class="discordline">Or come and talk in the <a class="discord">Two-Bit Duck Discord</a>.</p>
   <p>I'm also on <a href="https://www.youtube.com/@twobitduck">YouTube</a>.</p>
 </div></footer>
 
 <script>
 {
+  const DISCORD = 'https://discord.com/kxa2R3mppn';
+
+  const ready = /^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD.trim());
+  for (const a of document.querySelectorAll('.discord')) {
+    if (ready) a.href = DISCORD.trim();
+    else (a.closest('.discordline') || a).classList.add('unset');
+  }
   // Only the real site hides empty slots; every other address is a draft view.
   const root = document.documentElement;
   root.classList.toggle('live', /(^|\.)twobitduck\.com$/.test(location.hostname));
